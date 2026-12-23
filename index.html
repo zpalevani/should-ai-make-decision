@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8f2" />
+  <meta name="description" content="Answer six quick questions about a task and see how much of the decision to give to AI, and where people should stay involved." />
+  <title>Should AI make this decision? — Zara Palevani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Zara Palevani, home">zp<span class="brand-dot">.</span></a>
+      <a class="header-link" href="#about-tool">How it works</a>
+    </header>
+
+    <main id="main">
+      <section id="start-screen">
+        <h1>Should AI make this <span>decision?</span></h1>
+        <p class="intro">You already know which calls a new hire can make alone and which ones need your sign-off. AI is no different. Pick a task, answer six quick questions, and see who should make the call.</p>
+        <form id="task-form" class="panel">
+          <label for="task-input">What's the task or decision?</label>
+          <input id="task-input" type="text" maxlength="80" autocomplete="off" placeholder="For example: approve a customer refund" />
+          <p class="examples-label" id="examples-label">Or try an example</p>
+          <div class="examples" id="examples" role="group" aria-labelledby="examples-label"></div>
+          <p class="error" id="task-error" role="alert"></p>
+          <button class="button" type="submit">Start the questions</button>
+          <p class="privacy">Your answers stay in your browser. Nothing is saved or sent.</p>
+        </form>
+      </section>
+
+      <section id="question-screen" hidden>
+        <p class="task-name">Your task: <strong class="task-text"></strong></p>
+        <form id="question-form" class="panel">
+          <p class="progress-label" id="progress-label"></p>
+          <progress id="progress-bar" max="6" value="1" aria-labelledby="progress-label"></progress>
+          <fieldset>
+            <legend id="question-text" tabindex="-1"></legend>
+            <div id="answers"></div>
+          </fieldset>
+          <p class="error" id="question-error" role="alert"></p>
+          <div class="button-row">
+            <button class="button secondary" type="button" id="back-button">Back</button>
+            <button class="button" type="submit" id="next-button">Next</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="result-screen" hidden>
+        <p class="task-name">Your task: <strong class="task-text"></strong></p>
+        <h2 id="result-title" tabindex="-1"></h2>
+        <p class="intro" id="result-summary"></p>
+        <p class="close-call" id="close-call"></p>
+
+        <div class="result-layout">
+          <div>
+            <div class="matrix" id="matrix"></div>
+            <p class="matrix-note">Across: how open to interpretation. Up: how costly a mistake is.</p>
+          </div>
+          <dl class="roles">
+            <div><dt>What AI can do</dt><dd id="result-ai"></dd></div>
+            <div><dt>What people should do</dt><dd id="result-people"></dd></div>
+            <div><dt>Your next step</dt><dd id="result-next"></dd></div>
+          </dl>
+        </div>
+
+        <div class="panel checklist">
+          <h3>Before you switch it on</h3>
+          <ul id="checklist"></ul>
+        </div>
+
+        <div class="button-row">
+          <button class="button" type="button" id="restart-button">Try another task</button>
+          <button class="button secondary" type="button" id="copy-button">Copy my result</button>
+          <a class="button secondary" href="https://www.linkedin.com/in/zara-palevani/" target="_blank" rel="noopener noreferrer">Discuss it with me on LinkedIn</a>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </section>
+
+      <section class="about" id="about-tool">
+        <h2>How it works</h2>
+        <p>Most people ask, “Can AI do this?” I think the better question is, “What happens when it gets this wrong?” So three questions look at ambiguity, meaning how open to interpretation the answer is. The other three look at risk, meaning what a mistake would cost you. Together they place your task in one of four types.</p>
+        <p>I didn’t invent the four types. They come from the AI Decision Matrix by researchers at the MIT Center for Information Systems Research, described in <a href="https://mitsloan.mit.edu/ideas-made-to-matter/a-framework-determining-when-ai-can-make-decisions" target="_blank" rel="noopener noreferrer">this MIT Sloan article</a>. The questions, scoring and checklist are my own simplified take. MIT hasn’t reviewed or endorsed them.</p>
+        <p>Use your result to start a conversation with your team. It isn’t legal, safety or compliance advice.</p>
+      </section>
+    </main>
+
+    <footer class="footer"><span>© <span id="year"></span> Zara Palevani</span><a href="#main">Back to top ↑</a></footer>
+  </div>
+</body>
+</html>
